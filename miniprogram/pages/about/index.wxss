@@ -1,0 +1,134 @@
+page {
+  background: #EAF6F6;
+}
+
+.about-page {
+  padding: 48rpx 40rpx 40rpx;
+  box-sizing: border-box;
+  color: #103D46;
+}
+
+.about-brand {
+  font-family: FutureBrandCN, sans-serif;
+  font-size: 56rpx;
+  font-weight: 600;
+  letter-spacing: 5rpx;
+  margin-bottom: 30rpx;
+}
+
+.about-motto {
+  border-left: 5rpx solid #BD9615;
+  padding-left: 22rpx;
+  font-family: FutureBrandCN, sans-serif;
+  font-size: 34rpx;
+  font-weight: 600;
+  line-height: 1.65;
+  color: #007895;
+  margin-bottom: 36rpx;
+}
+
+.about-paragraph {
+  font-size: 28rpx;
+  line-height: 1.85;
+  margin-bottom: 22rpx;
+  word-break: break-all;
+}
+
+.about-principle {
+  font-size: 28rpx;
+  font-weight: 500;
+  line-height: 1.8;
+  color: #007895;
+  margin: 30rpx 0 36rpx;
+}
+
+.about-section {
+  border-top: 1rpx solid #D3E9E9;
+  padding-top: 24rpx;
+  margin-bottom: 28rpx;
+}
+
+.about-section-title {
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #007895;
+  margin-bottom: 12rpx;
+}
+
+.about-data {
+  font-size: 24rpx;
+  line-height: 1.8;
+  color: #526D73;
+}
+
+.demo-entry {
+  background: #F8FCFC;
+  border: 1rpx solid #D3E9E9;
+  border-left: 4rpx solid #BD9615;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin: 28rpx 0;
+}
+
+.demo-label {
+  font-size: 19rpx;
+  letter-spacing: 3rpx;
+  color: #007895;
+  margin-bottom: 8rpx;
+}
+
+.demo-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #103D46;
+}
+
+.demo-description {
+  font-size: 22rpx;
+  color: #526D73;
+  margin-top: 8rpx;
+}
+
+.about-feedback {
+  background: transparent;
+  color: #007895;
+  border: 1rpx solid #89CED2;
+  border-radius: 40rpx;
+  font-size: 25rpx;
+  line-height: 76rpx;
+  margin: 24rpx 0 36rpx;
+}
+
+.about-feedback::after {
+  border: none;
+}
+
+.about-disclaimer {
+  border-top: 1rpx solid #D3E9E9;
+  padding-top: 24rpx;
+  margin-top: 20rpx;
+}
+
+.disclaimer-title {
+  font-size: 22rpx;
+  font-weight: 500;
+  color: #526D73;
+  margin-bottom: 10rpx;
+}
+
+.disclaimer-text {
+  font-size: 21rpx;
+  line-height: 1.8;
+  color: #61777B;
+}
+
+.about-version {
+  text-align: center;
+  font-size: 19rpx;
+  color: #61777B;
+  letter-spacing: 1rpx;
+  margin-top: 30rpx;
+}

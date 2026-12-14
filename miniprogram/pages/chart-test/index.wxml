@@ -1,0 +1,45 @@
+<view class="container">
+
+  <view class="test-warning">
+    INTERNAL TEST · 全部为模拟数据
+  </view>
+
+  <button size="mini" bindtap="toggleEmpty">
+    {{empty ? '恢复模拟数据' : '测试空数据'}}
+  </button>
+
+  <view class="card">
+    <view class="section-title">就业去向</view>
+
+    <employment-chart records="{{employment}}"/>
+
+    <view wx:if="{{empty}}" class="data-pending">
+      整理中
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">薪资行情</view>
+
+    <view class="test-cities">
+      <view wx:for="{{cities}}" wx:key="*this"
+        class="test-city {{city === item ? 'active' : ''}}"
+        data-city="{{item}}"
+        bindtap="changeCity">
+        {{item}}
+      </view>
+    </view>
+
+    <salary-chart
+      campus="{{campus}}"
+      social="{{social}}"
+      city="{{city}}"
+    />
+
+    <view wx:if="{{empty || city === '广州' || city === '深圳'}}"
+      class="data-pending">
+      整理中
+    </view>
+  </view>
+
+</view>

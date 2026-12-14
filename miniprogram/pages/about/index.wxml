@@ -1,0 +1,71 @@
+<view class="about-page">
+
+  <view class="about-brand">未来志</view>
+
+  <view class="about-motto">
+    <view>择校一驿，择业一程，</view>
+    <view>合而观之方成全图。</view>
+  </view>
+
+  <view class="about-philosophy">
+
+    <view class="about-paragraph">
+      分数是升学的参考，却不是衡量人生的唯一尺度。
+    </view>
+
+    <view class="about-paragraph">
+      大学是人生的一站，也是走向社会的起点。我们希望通过连接学校、专业、职业与企业的信息，帮助每一位面临人生选择的人，拓宽视野，更客观地认识自己，也为未来做好准备。
+    </view>
+
+    <view class="about-principle">
+      <view>尊重事实，重视来源，不预设答案。</view>
+      <view>让信息回归信息本身，</view>
+      <view>让选择回归每一个人。</view>
+    </view>
+
+  </view>
+
+  <view class="about-section">
+    <view class="about-section-title">关于数据</view>
+    <view class="about-data">
+      以某市为起点，持续整理高校录取、就业去向及招聘市场薪资等信息，尽可能提供可追溯、可核实的数据来源。
+    </view>
+  </view>
+
+  <navigator
+    url="/pages/chart-test/index"
+    open-type="navigate"
+    class="demo-entry">
+
+    <view class="demo-label">INTERNAL DEMO</view>
+
+    <view class="demo-heading">
+      <text>数据展示示例</text>
+      <text>›</text>
+    </view>
+
+    <view class="demo-description">
+      就业去向及薪资行情 · 模拟数据
+    </view>
+
+  </navigator>
+
+  <button
+    class="about-feedback"
+    open-type="feedback">
+    意见反馈
+  </button>
+
+  <view class="about-disclaimer">
+    <view class="disclaimer-title">使用说明</view>
+
+    <view class="disclaimer-text">
+      历史录取数据仅供参考，招聘市场薪资不代表个人未来收入。本平台提供信息查询与参考，不提供个性化志愿填报推荐，亦不对录取及就业结果作出承诺。
+    </view>
+  </view>
+
+  <view class="about-version">
+    V0.9.8 Beta
+  </view>
+
+</view>

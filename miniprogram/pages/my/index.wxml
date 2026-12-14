@@ -1,0 +1,39 @@
+<view class="container">
+
+  <view class="section-label">FAVORITES</view>
+  <view class="page-title">我的收藏</view>
+
+  <view wx:if="{{items.length === 0}}" class="empty-state">
+    <view class="favorite-empty-icon">☆</view>
+<view class="favorite-empty-title">暂无收藏</view>
+<view class="favorite-empty-copy">
+  感兴趣的学校与专业，可以收藏在这里。
+</view>
+<navigator
+  url="/pages/browse/index"
+  open-type="switchTab"
+  class="favorite-browse">
+  浏览学校与专业
+</navigator>
+  </view>
+
+  <view wx:for="{{items}}" wx:key="id" class="card favorite">
+    <view
+      class="favorite-info"
+      data-id="{{item.id}}"
+      data-type="{{item.type}}"
+      bindtap="openDetail"
+    >
+      <view class="section-title">{{item.name}}</view>
+      <view class="text-muted">{{item.subtitle}}</view>
+    </view>
+
+    <view
+      class="remove"
+      data-id="{{item.id}}"
+      data-type="{{item.type}}"
+      catchtap="remove"
+    >取消收藏</view>
+  </view>
+
+</view>

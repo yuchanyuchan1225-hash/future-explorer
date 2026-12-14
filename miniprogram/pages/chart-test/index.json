@@ -1,0 +1,7 @@
+{
+    "navigationBarTitleText":  "数据展示示例",
+    "usingComponents":  {
+                            "employment-chart":  "/components/employment-chart/index",
+                            "salary-chart":  "/components/salary-chart/index"
+                        }
+}

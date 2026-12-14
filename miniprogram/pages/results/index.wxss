@@ -1,0 +1,174 @@
+.related-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin: 24rpx 0 16rpx;
+}
+
+.related {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-outline {
+  margin-top: 24rpx;
+}
+/* V0.6 Admission */
+.admission-page {
+  padding: 24rpx;
+}
+
+.admission-heading {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #164F53;
+  margin-bottom: 8rpx;
+}
+
+.admission-caption {
+  font-size: 22rpx;
+  color: #607D80;
+  line-height: 1.6;
+  margin: 6rpx 0;
+}
+
+.admission-notice {
+  background: #E5F6F3;
+  color: #356A6D;
+  border-radius: 12rpx;
+  padding: 18rpx;
+  font-size: 23rpx;
+  line-height: 1.6;
+  margin: 16rpx 0;
+}
+
+.admission-card {
+  background: #F8FCFC;
+  border: 1rpx solid #D3E9E9;
+  border-radius: 16rpx;
+  padding: 22rpx;
+  margin: 12rpx 0;
+}
+
+.admission-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.admission-school {
+  font-size: 29rpx;
+  font-weight: 600;
+  color: #164F53;
+  flex: 1;
+}
+
+.admission-year {
+  font-size: 24rpx;
+  color: #356A6D;
+  font-weight: 600;
+}
+
+.admission-score {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #007895;
+  text-align: right;
+}
+
+.admission-rank {
+  border-top: 1rpx solid #DCEDED;
+  padding-top: 12rpx;
+  margin-top: 12rpx;
+  font-size: 23rpx;
+  color: #356A6D;
+}
+
+.admission-history {
+  margin: 12rpx 0;
+}
+
+.admission-year-block {
+  background: #EDF8F8;
+  border-radius: 12rpx;
+  padding: 18rpx;
+  margin: 12rpx 0;
+}
+
+.admission-group {
+  border-top: 1rpx solid #D3E9E9;
+  padding: 12rpx 0 4rpx;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #244F53;
+}
+
+
+/* V0.8.1 Visual */
+
+.admission-card {
+  background: #F8FCFC;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(16,61,70,.035);
+}
+
+.admission-score {
+  color: #007895;
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.admission-year-block {
+  background: #EDF8F8;
+  border-radius: 18rpx;
+}
+
+/* V0.9.6 Visual */
+.admission-heading {
+  font-size: 36rpx;
+  color: #103D46;
+}
+
+.admission-card {
+  padding: 20rpx;
+  border-radius: 20rpx;
+  margin: 12rpx 0;
+}
+
+.admission-school {
+  font-size: 28rpx;
+  color: #103D46;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.admission-year {
+  font-size: 22rpx;
+  flex-shrink: 0;
+}
+
+.admission-score {
+  font-size: 36rpx;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.admission-caption,
+.admission-rank {
+  font-size: 22rpx;
+}
+
+.admission-notice {
+  font-size: 22rpx;
+  padding: 16rpx;
+}
+
+.related-title {
+  font-size: 28rpx;
+  margin: 20rpx 0 12rpx;
+}
+
+.related {
+  gap: 16rpx;
+}

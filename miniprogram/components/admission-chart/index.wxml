@@ -1,0 +1,27 @@
+<view class="chart-shell" wx:if="{{ready}}">
+  <view class="chart-caption">
+    历年投档分数分布
+  </view>
+
+  <canvas
+    type="2d"
+    id="admissionCanvas"
+    class="admission-canvas"
+  />
+
+  <view class="chart-legend">
+    <view class="legend-item">
+      <view class="legend-dot open"></view>
+      <text>公开分数下限</text>
+    </view>
+
+    <view class="legend-item">
+      <view class="legend-dot exact"></view>
+      <text>已公开分数范围</text>
+    </view>
+  </view>
+
+  <view class="chart-note">
+    院校专业组投档参考，非具体专业录取分数。
+  </view>
+</view>

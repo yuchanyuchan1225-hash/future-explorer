@@ -1,0 +1,503 @@
+<view wx:if="{{item}}">
+
+  <view class="detail-hero">
+    <view class="hero-top">
+      <view class="hero-label">
+        {{type === 'school' ? 'UNIVERSITY' : 'EXPLORER'}}
+      </view>
+
+      <view class="save-button" bindtap="toggleFavorite">
+        {{saved ? '★ 已收藏' : '☆ 收藏'}}
+      </view>
+    </view>
+
+    <view class="detail-name">
+      {{item.name || item.majorName}}
+    </view>
+
+    <view class="detail-en">
+      {{item.english || item.schoolName}}
+    </view>
+
+    <view wx:if="{{item.type}}" class="hero-tag">
+      {{item.type}}
+    </view>
+  </view>
+
+  <view class="container">
+
+    <view class="card">
+      <view class="section-title">基础信息</view>
+
+      <view wx:if="{{type === 'schoolMajor'}}" class="data-row"
+        data-id="{{item.school_id}}" bindtap="openSchool">
+        <text>所属学校</text>
+        <text class="data-value">{{item.schoolName}} ›</text>
+      </view>
+
+      <view wx:if="{{type === 'schoolMajor'}}" class="data-row">
+        <text>所属院系</text>
+        <text class="data-value">{{item.department || '整理中'}}</text>
+      </view>
+
+      <view wx:if="{{type === 'schoolMajor'}}" class="data-row">
+        <text>校区</text>
+        <text class="data-value">{{item.campus || '整理中'}}</text>
+      </view>
+
+      <view wx:if="{{type === 'schoolMajor'}}" class="data-row">
+        <text>学费</text>
+        <text class="data-value">{{item.tuition_cny ? item.tuition_cny + ' 元' : '整理中'}}</text>
+      </view>
+
+      <view wx:if="{{type === 'major' || type === 'schoolMajor'}}" class="data-row">
+        <text>专业代码</text>
+        <text class="data-value">{{item.official_code || '整理中'}}</text>
+      </view>
+
+      <view wx:if="{{type === 'major' || type === 'schoolMajor'}}" class="data-row">
+        <text>专业类别</text>
+        <text class="data-value">{{item.subcategory || item.category || '整理中'}}</text>
+      </view>
+
+      <view wx:if="{{type === 'major' || type === 'schoolMajor'}}" class="data-row">
+        <text>学制</text>
+        <text class="data-value">{{item.duration_years ? item.duration_years + ' 年' : '整理中'}}</text>
+      </view>
+
+      <view wx:if="{{type === 'major' || type === 'schoolMajor'}}" class="data-row">
+        <text>授予学位</text>
+        <text class="data-value">{{item.degree_type || '整理中'}}</text>
+      </view>
+
+            <view wx:if="{{type === 'career' || type === 'company'}}"
+        class="data-row">
+        <text>所属行业</text>
+        <text class="data-value">{{item.industry || '整理中'}}</text>
+      </view>
+
+      <view wx:if="{{type === 'career'}}" class="data-row">
+        <text>职业类别</text>
+        <text class="data-value">{{item.category || '整理中'}}</text>
+      </view>
+
+      <view wx:if="{{type === 'company'}}" class="data-row">
+        <text>企业类型</text>
+        <text class="data-value">{{item.company_type || '整理中'}}</text>
+      </view>
+
+      <view wx:if="{{type === 'company'}}" class="data-row">
+        <text>总部所在地</text>
+        <text class="data-value">{{item.headquarters_city || '整理中'}}</text>
+      </view>
+<view wx:if="{{item.description}}" class="text-muted">
+        {{item.description}}
+      </view>
+
+      <view wx:if="{{type === 'school'}}" class="data-row">
+        <text>所在地</text>
+        <text class="data-value">某市</text>
+      </view>
+
+      <view wx:if="{{item.website}}" class="data-row">
+        <text>官方网站</text>
+        <text class="link" bindtap="copyWebsite">复制网址 ›</text>
+      </view>
+
+      <view wx:if="{{type === 'school'}}" class="data-row">
+        <text>已收录专业</text>
+        <text class="data-value">{{item.relationCount > 0 ? item.relationCount + " 个" : "整理中"}}</text>
+      </view>
+    </view>
+
+    <view class="card"
+      wx:if="{{type === 'school' || type === 'major' || type === 'schoolMajor'}}">
+      <view wx:if="{{type === 'major'}}">
+        <view class="section-title">已收录开设院校</view>
+
+        <view wx:for="{{item.relatedSchools}}" wx:key="id"
+          class="data-row" data-id="{{item.id}}" bindtap="openSchool">
+          <text>{{item.name}}</text>
+          <text class="data-value">›</text>
+        </view>
+
+        <view wx:if="{{!item.relationCount}}" class="data-pending">
+          整理中
+        </view>
+      </view>
+
+      <view wx:if="{{type === 'school' && item.schoolMajors.length > 0}}">
+        <view class="fold-heading" bindtap="toggleMajorList">
+  <view class="section-title">已收录专业目录</view>
+  <text class="fold-action">
+    {{item.schoolMajors.length}} 个
+    {{majorListExpanded ? '收起' : '展开'}}
+  </text>
+</view>
+
+        <view wx:if="{{majorListExpanded}}" wx:for="{{item.schoolMajors}}"
+          wx:key="id"
+          class="data-row"
+          data-id="{{item.id}}"
+          bindtap="openSchoolMajor">
+
+          <view>
+            <view>{{item.name}}</view>
+            <view class="text-muted">{{item.official_code}}</view>
+          </view>
+
+          <text>›</text>
+        </view>
+      </view>
+
+      <view class="section-title">录取参考</view>
+
+<view wx:if="{{type === 'school' || type === 'schoolMajor'}}"
+  class="admission-history">
+
+  <view class="admission-caption">
+    {{type === 'schoolMajor' ? '所属学校历史投档参考' : '学校历史投档参考'}}
+  </view>
+
+  <view class="admission-caption">
+    某市 · 本科普通批次 · 院校专业组
+  </view>
+
+  <view wx:if="{{admissionLoading}}" class="admission-caption">
+    正在读取数据…
+  </view>
+
+  <view wx:if="{{admissionError}}"
+    class="admission-notice" bindtap="retryAdmission">
+    数据读取失败，点击重试
+  </view>
+
+  <admission-chart
+    wx:if="{{!admissionLoading && !admissionError && admissionHistory.length}}"
+    history="{{admissionHistory}}"
+/>
+
+  <view wx:for="{{admissionHistory}}"
+    wx:for-item="yearData"
+    wx:key="year"
+    class="admission-year-block">
+
+    <view class="admission-row">
+      <view class="admission-year">
+  {{yearData.year}} 年
+</view>
+      <view class="admission-score">{{yearData.summary}}</view>
+    </view>
+
+    <view wx:if="{{yearData.count > 0}}" class="year-toggle"
+  data-year="{{yearData.year}}"
+  bindtap="toggleAdmissionYear">
+  <text>{{yearData.items.length}} 个院校专业组</text>
+  <text>{{expandedYear === yearData.year ? '收起 ∧' : '展开 ∨'}}</text>
+</view>
+
+<view wx:if="{{expandedYear === yearData.year}}"
+  wx:for="{{yearData.items}}"
+      wx:for-item="group"
+      wx:key="group_id"
+      class="admission-group">
+
+      <view class="admission-row">
+        <view>{{group.group_code}} · {{group.groupLabel}}</view>
+        <view>{{group.displayScore}}</view>
+      </view>
+
+      <view class="admission-caption">
+        {{group.rankLabel}}：{{group.displayRank}}
+      </view>
+    </view>
+
+  </view>
+
+  <view class="admission-caption">
+    仅展示已收录记录，不代表完整招生范围。
+    2025年部分特殊专业组整理中。
+  </view>
+
+</view>
+      <view wx:if="{{type !== 'school'}}" class="text-muted">具体专业录取参考</view>
+
+      <view wx:if="{{type !== 'school'}}" class="year-grid">
+        <view wx:for="{{years}}" wx:key="*this" class="year-cell">
+          <view class="year">{{item}}</view>
+          <view class="data-pending">整理中</view>
+        </view>
+      </view>
+
+      <view class="footnote">
+        院校专业组投档线不等于具体专业录取线。
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">就业去向</view>
+
+      <view wx:if="{{insightsLoading}}" class="text-muted">
+        正在读取数据…
+      </view>
+
+      <view wx:elif="{{insightsError}}"
+        class="admission-notice" bindtap="retryOutcomes">
+        数据读取失败，点击重试
+      </view>
+
+      <block wx:else>
+        <view wx:if="{{type === 'major' || type === 'schoolMajor'}}">
+          <view class="insight-subtitle">关联职业</view>
+
+          <view wx:for="{{insights.careers}}"
+            wx:for-item="career" wx:key="career_id"
+            class="insight-record"
+            data-id="{{career.career_id}}"
+            bindtap="openCareer">
+
+            <view class="insight-heading">
+              <text>{{career.name}}</text>
+              <text class="link">›</text>
+            </view>
+
+            <view wx:if="{{career.description}}"
+              class="insight-meta">
+              {{career.description}}
+            </view>
+
+            <view wx:if="{{career.sourceTitle}}"
+              class="insight-meta">
+              来源：{{career.sourceTitle}}
+            </view>
+          </view>
+
+          <view wx:if="{{!insights.careers.length}}"
+            class="data-pending">整理中</view>
+        </view>
+
+        <employment-chart
+    wx:if="{{insights.employment.length}}"
+    records="{{insights.employment}}"
+/>
+
+        <view class="insight-subtitle">实际就业记录</view>
+
+        <view wx:for="{{insights.employment}}"
+          wx:for-item="record" wx:key="id"
+          class="insight-record">
+
+          <view class="insight-heading">
+            <text>{{record.graduation_year}} 届</text>
+            <text>{{record.education_level || ''}}</text>
+          </view>
+
+          <view wx:if="{{record.careerName}}"
+            class="data-row"
+            data-id="{{record.career_id}}"
+            bindtap="openCareer">
+            <text>职业</text>
+            <text class="link">{{record.careerName}} ›</text>
+          </view>
+
+          <view wx:if="{{record.companyName}}"
+            class="data-row"
+            data-id="{{record.company_id}}"
+            bindtap="openCompany">
+            <text>企业</text>
+            <text class="link">{{record.companyName}} ›</text>
+          </view>
+
+          <view wx:if="{{record.industry}}" class="data-row">
+            <text>行业</text>
+            <text class="data-value">{{record.industry}}</text>
+          </view>
+
+          <view wx:if="{{record.city}}" class="data-row">
+            <text>就业城市</text>
+            <text class="data-value">{{record.city}}</text>
+          </view>
+
+          <view wx:if="{{record.destination_type}}" class="data-row">
+            <text>去向类型</text>
+            <text class="data-value">{{record.destination_type}}</text>
+          </view>
+
+          <view wx:if="{{record.employee_count != null}}"
+            class="data-row">
+            <text>人数</text>
+            <text class="data-value">{{record.employee_count}} 人</text>
+          </view>
+
+          <view wx:if="{{record.share_pct != null}}"
+            class="data-row">
+            <text>占比</text>
+            <text class="data-value">{{record.share_pct}}%</text>
+          </view>
+
+          <view class="insight-meta">{{record.sampleText}}</view>
+          <view class="insight-meta">
+            来源：{{record.sourceTitle || '整理中'}}
+          </view>
+        </view>
+
+        <view wx:if="{{!insights.employment.length}}"
+          class="data-pending">整理中</view>
+      </block>
+    </view>
+
+    <view wx:if="{{type !== 'school'}}" class="card">
+      <view class="section-title">薪资行情</view>
+
+      <view class="text-muted">
+        {{insights.salaryScope || '招聘市场参考'}}
+      </view>
+
+      <view class="cities">
+        <view wx:for="{{cities}}" wx:key="*this"
+          class="city {{city === item ? 'selected' : ''}}"
+          data-city="{{item}}" bindtap="changeCity">
+          {{item}}
+        </view>
+      </view>
+
+      <view wx:if="{{insightsLoading}}" class="text-muted">
+        正在读取 {{city}} 数据…
+      </view>
+
+      <view wx:elif="{{insightsError}}"
+        class="admission-notice" bindtap="retryOutcomes">
+        数据读取失败，点击重试
+      </view>
+
+      <block wx:else>
+        <salary-chart
+    wx:if="{{insights.campus.length || insights.social.length}}"
+    campus="{{insights.campus}}"
+    social="{{insights.social}}"
+    city="{{city}}"
+/>
+
+        <view class="salary-label">校招</view>
+        <view class="text-muted">年薪 · 人民币</view>
+
+        <view wx:for="{{insights.campus}}"
+          wx:for-item="record" wx:key="id"
+          class="insight-record">
+
+          <view class="insight-heading">
+            <text>{{record.education_level || '学历未注明'}}</text>
+            <text class="salary-value">{{record.salaryText}}</text>
+          </view>
+
+          <view wx:if="{{record.careerName || record.companyName}}"
+            class="insight-meta">
+            {{record.careerName}} {{record.companyName}}
+          </view>
+
+          <view class="insight-meta">
+            {{record.data_year}} 年 · {{record.sampleText}}
+          </view>
+
+          <view class="insight-meta">
+            {{record.salary_basis || '统计口径未注明'}}
+            {{record.statistic_type || ''}}
+          </view>
+
+          <view class="insight-meta">
+            来源：{{record.sourceTitle || '整理中'}}
+          </view>
+        </view>
+
+        <block wx:if="{{!insights.campus.length}}">
+          <view wx:for="{{education}}" wx:key="*this"
+            class="data-row">
+            <text>{{item}}</text>
+            <text class="data-pending">整理中</text>
+          </view>
+        </block>
+
+        <view class="salary-label social">社招</view>
+        <view class="text-muted">年薪 · 人民币</view>
+
+        <view wx:for="{{insights.social}}"
+          wx:for-item="record" wx:key="id"
+          class="insight-record">
+
+          <view class="insight-heading">
+            <text>{{record.experienceText}}</text>
+            <text class="salary-value">{{record.salaryText}}</text>
+          </view>
+
+          <view wx:if="{{record.careerName || record.companyName}}"
+            class="insight-meta">
+            {{record.careerName}} {{record.companyName}}
+          </view>
+
+          <view class="insight-meta">
+            {{record.education_level || '学历未注明'}}
+            · {{record.data_year}} 年
+            · {{record.sampleText}}
+          </view>
+
+          <view class="insight-meta">
+            {{record.salary_basis || '统计口径未注明'}}
+            {{record.statistic_type || ''}}
+          </view>
+
+          <view class="insight-meta">
+            来源：{{record.sourceTitle || '整理中'}}
+          </view>
+        </view>
+
+        <block wx:if="{{!insights.social.length}}">
+          <view wx:for="{{experience}}" wx:key="*this"
+            class="data-row">
+            <text>{{item}}工作经验</text>
+            <text class="data-pending">整理中</text>
+          </view>
+        </block>
+      </block>
+
+      <view class="footnote">
+        招聘市场薪资不代表个人未来收入。
+        专业市场薪资不等于特定学校毕业生实际收入。
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">数据来源</view>
+
+      <view wx:for="{{insights.sources}}"
+        wx:for-item="source" wx:key="id"
+        class="insight-record">
+
+        <view class="source-title">{{source.title}}</view>
+
+        <view class="insight-meta">
+          {{source.publisher || ''}}
+          {{source.published_date || ''}}
+        </view>
+
+        <view wx:if="{{source.source_url}}"
+          class="source-link"
+          data-url="{{source.source_url}}"
+          bindtap="copySource">
+          复制来源网址 ›
+        </view>
+      </view>
+
+      <view wx:if="{{!insights.sources.length}}"
+        class="text-muted">
+        详细数据来源持续整理中。
+      </view>
+    </view>
+
+  </view>
+</view>
+
+<view wx:else class="empty-state">
+  <view wx:if="{{loading}}">正在读取数据…</view>
+  <view wx:elif="{{error}}" bindtap="loadDetail">{{error}}</view>
+  <view wx:else>整理中</view>
+</view>

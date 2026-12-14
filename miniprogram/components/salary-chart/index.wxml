@@ -1,0 +1,114 @@
+<view class="salary-chart" wx:if="{{hasChart}}">
+
+  <view class="chart-header">
+    <text class="chart-title">薪资区间</text>
+
+    <picker
+      range="{{years}}"
+      value="{{selectedYearIndex}}"
+      bindchange="changeYear"
+    >
+      <view class="year-picker">{{selectedYear}} 年 ⌄</view>
+    </picker>
+  </view>
+
+  <view class="chart-note">
+    {{city}} · 税前年薪 · 人民币万元
+  </view>
+
+  <view class="salary-section">
+
+    <view class="campus-title">校招 · 学历</view>
+
+    <view wx:if="{{!campusRows.length}}"
+      class="pending">整理中</view>
+
+    <view wx:for="{{campusRows}}"
+      wx:key="id" class="salary-row">
+
+      <view class="salary-heading">
+        <text>{{item.label}}</text>
+        <text class="campus-value">{{item.valueText}}</text>
+      </view>
+
+      <view class="range-track">
+        <view wx:if="{{item.kind === 'range'}}"
+          class="range-bar campus-bar"
+          style="left:{{item.left}}%;width:{{item.width}}%">
+        </view>
+
+        <view wx:else
+          class="range-marker campus-marker"
+          style="left:{{item.left}}%">
+          {{item.kind === 'lower' ? '→' :
+            item.kind === 'upper' ? '←' : '●'}}
+        </view>
+      </view>
+
+      <view class="record-meta">
+        {{item.source}}
+        {{item.statistic ? ' · ' + item.statistic : ''}}
+        {{item.sample ? ' · 样本 ' + item.sample : ''}}
+      </view>
+
+    </view>
+
+    <view class="axis" wx:if="{{campusRows.length}}">
+      <text wx:for="{{ticks}}" wx:key="label">
+        {{item.label}}
+      </text>
+    </view>
+
+  </view>
+
+  <view class="salary-section">
+
+    <view class="social-title">社招 · 工作经验</view>
+
+    <view wx:if="{{!socialRows.length}}"
+      class="pending">整理中</view>
+
+    <view wx:for="{{socialRows}}"
+      wx:key="id" class="salary-row">
+
+      <view class="salary-heading">
+        <text>{{item.label}}</text>
+        <text class="social-value">{{item.valueText}}</text>
+      </view>
+
+      <view class="range-track">
+        <view wx:if="{{item.kind === 'range'}}"
+          class="range-bar social-bar"
+          style="left:{{item.left}}%;width:{{item.width}}%">
+        </view>
+
+        <view wx:else
+          class="range-marker social-marker"
+          style="left:{{item.left}}%">
+          {{item.kind === 'lower' ? '→' :
+            item.kind === 'upper' ? '←' : '●'}}
+        </view>
+      </view>
+
+      <view class="record-meta">
+        {{item.source}}
+        {{item.statistic ? ' · ' + item.statistic : ''}}
+        {{item.sample ? ' · 样本 ' + item.sample : ''}}
+      </view>
+
+    </view>
+
+    <view class="axis" wx:if="{{socialRows.length}}">
+      <text wx:for="{{ticks}}" wx:key="label">
+        {{item.label}}
+      </text>
+    </view>
+
+  </view>
+
+  <view class="chart-note">
+    不同来源及统计口径可能存在差异。
+    招聘市场薪资不代表个人未来收入。
+  </view>
+
+</view>

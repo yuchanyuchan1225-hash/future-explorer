@@ -1,0 +1,87 @@
+<view class="employment-chart" wx:if="{{hasChart}}">
+
+  <picker
+    range="{{cohorts}}"
+    range-key="label"
+    value="{{selectedIndex}}"
+    bindchange="changeCohort"
+  >
+    <view class="cohort-picker">
+      <text>{{cohortLabel}}</text>
+      <text>⌄</text>
+    </view>
+  </picker>
+
+  <view wx:if="{{showDonut}}" class="chart-section">
+    <view class="chart-title">就业行业分布</view>
+
+    <view class="donut-layout">
+      <canvas
+        type="2d"
+        id="employmentDonut"
+        class="donut-canvas"
+      />
+
+      <view class="donut-legend">
+        <view
+          wx:for="{{industries}}"
+          wx:key="name"
+          class="legend-row"
+        >
+          <view
+            class="legend-color"
+            style="background:{{item.color}}"
+          ></view>
+
+          <text class="legend-name">{{item.name}}</text>
+          <text class="legend-value">{{item.value}}%</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{companies.length}}" class="chart-section">
+    <view class="chart-title">已收录就业企业</view>
+
+    <view wx:for="{{companies}}" wx:key="name" class="bar-row">
+      <view class="bar-label">
+        <text>{{item.name}}</text>
+        <text class="bar-value">{{item.value}} 人</text>
+      </view>
+
+      <view class="bar-track">
+        <view
+          class="bar-fill"
+          style="width:{{item.width}}%"
+        ></view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{cities.length}}" class="chart-section">
+    <view class="chart-title">已收录就业城市</view>
+
+    <view wx:for="{{cities}}" wx:key="name" class="bar-row">
+      <view class="bar-label">
+        <text>{{item.name}}</text>
+        <text class="bar-value">{{item.value}} 人</text>
+      </view>
+
+      <view class="bar-track">
+        <view
+          class="bar-fill city-fill"
+          style="width:{{item.width}}%"
+        ></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="chart-note" wx:if="{{sourceTitle}}">
+    来源：{{sourceTitle}}
+  </view>
+
+  <view class="chart-note">
+    仅展示同一统计组内已收录数据。
+  </view>
+
+</view>

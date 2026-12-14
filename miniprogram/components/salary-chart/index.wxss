@@ -1,0 +1,127 @@
+.salary-chart {
+  margin: 20rpx 0;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chart-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #103D46;
+}
+
+.year-picker {
+  font-size: 23rpx;
+  color: #007895;
+  background: #EAF6F6;
+  padding: 10rpx 18rpx;
+  border-radius: 12rpx;
+}
+
+.salary-section {
+  margin-top: 24rpx;
+  padding-bottom: 24rpx;
+  border-bottom: 1rpx solid #D3E9E9;
+}
+
+.campus-title,
+.social-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+}
+
+.campus-title,
+.campus-value,
+.campus-marker {
+  color: #007895;
+}
+
+.social-title,
+.social-value,
+.social-marker {
+  color: #397C69;
+}
+
+.salary-row {
+  margin: 20rpx 0;
+}
+
+.salary-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16rpx;
+  font-size: 25rpx;
+  color: #103D46;
+  margin-bottom: 10rpx;
+}
+
+.campus-value,
+.social-value {
+  font-weight: 600;
+  text-align: right;
+}
+
+.range-track {
+  height: 24rpx;
+  position: relative;
+  margin: 0 8rpx;
+  background: #EAF6F6;
+  border-radius: 6rpx;
+}
+
+.range-bar {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: 6rpx;
+}
+
+.campus-bar {
+  background: #007895;
+}
+
+.social-bar {
+  background: #397C69;
+}
+
+.range-marker {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  color: #526D73;
+  font-size: 21rpx;
+  margin: 12rpx 8rpx 0;
+}
+
+.record-meta {
+  font-size: 21rpx;
+  color: #657E83;
+  line-height: 1.6;
+  margin-top: 10rpx;
+  overflow-wrap: break-word;
+}
+
+.chart-note {
+  color: #657E83;
+  font-size: 21rpx;
+  line-height: 1.6;
+  margin-top: 12rpx;
+}
+
+.pending {
+  color: #89A5A8;
+  font-size: 24rpx;
+}

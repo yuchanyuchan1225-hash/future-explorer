@@ -1,0 +1,65 @@
+<view class="container">
+
+  <view class="section-label">EXPLORE</view>
+  <view class="page-title">浏览</view>
+
+  <input
+    class="browse-input"
+    placeholder="搜索{{categories[active]}}或关键词"
+    value="{{keyword}}"
+    bindinput="onInput"
+  />
+
+  <view class="categories">
+    <view
+      wx:for="{{categories}}"
+      wx:key="*this"
+      class="category {{active === index ? 'active' : ''}}"
+      data-index="{{index}}"
+      bindtap="changeCategory"
+    >{{item}}</view>
+  </view>
+
+  <view wx:if="{{active === 0}}" class="list-caption">
+    某市 · 985 / 211 高校
+  </view>
+
+  <view
+    wx:for="{{items}}"
+    wx:key="id"
+    class="school-card"
+    data-id="{{item.id}}"
+    bindtap="openDetail"
+  >
+    <view class="stamp">
+      {{active === 0 ? (item.shortName || '高校') : (active === 1 ? '专业' : active === 2 ? '职业' : '企业')}}
+    </view>
+
+    <view class="school-info">
+      <view class="school-name">{{item.name}}</view>
+      <view class="school-en">{{item.english}}</view>
+      <view wx:if="{{item.type}}" class="tag">
+        {{item.type}}
+      </view>
+    </view>
+
+    <text class="chevron">›</text>
+  </view>
+
+  <view wx:if="{{!loading && !error && items.length === 0}}" class="empty-state">
+    {{active === 0 ? '暂未找到匹配学校' : active === 1 ? '暂未找到匹配专业' : '整理中'}}
+  </view>
+
+  <view wx:if="{{loading}}" class="empty-state">
+    正在读取数据…
+  </view>
+
+  <view wx:if="{{error}}" class="empty-state" bindtap="retry">
+    {{error}}
+  </view>
+
+  <view wx:if="{{hasMore && !loading && !error}}" class="empty-state" bindtap="loadMore">
+    加载更多
+  </view>
+
+</view>

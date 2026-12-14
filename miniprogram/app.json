@@ -1,0 +1,52 @@
+{
+    "pages":  [
+                  "pages/index/index",
+                  "pages/chart-test/index",
+                  "pages/results/index",
+                  "pages/browse/index",
+                  "pages/detail/index",
+                  "pages/my/index",
+                  "pages/about/index"
+              ],
+    "window":  {
+                   "backgroundColor":  "#EAF6F6",
+                   "navigationBarBackgroundColor":  "#EAF6F6",
+                   "navigationBarTitleText":  "未来志",
+                   "navigationBarTextStyle":  "black"
+               },
+    "tabBar":  {
+                   "color":  "#526D73",
+                   "selectedColor":  "#007895",
+                   "backgroundColor":  "#F8FCFC",
+                   "borderStyle":  "white",
+                   "list":  [
+                                {
+                                    "pagePath":  "pages/index/index",
+                                    "text":  "搜索",
+                                    "iconPath":  "images/tabbar/search.png",
+                                    "selectedIconPath":  "images/tabbar/search-active.png"
+                                },
+                                {
+                                    "pagePath":  "pages/browse/index",
+                                    "text":  "浏览",
+                                    "iconPath":  "images/tabbar/browse.png",
+                                    "selectedIconPath":  "images/tabbar/browse-active.png"
+                                },
+                                {
+                                    "pagePath":  "pages/my/index",
+                                    "text":  "我的",
+                                    "iconPath":  "images/tabbar/my.png",
+                                    "selectedIconPath":  "images/tabbar/my-active.png"
+                                },
+                                {
+                                    "pagePath":  "pages/about/index",
+                                    "text":  "关于",
+                                    "iconPath":  "images/tabbar/about.png",
+                                    "selectedIconPath":  "images/tabbar/about-active.png"
+                                }
+                            ]
+               },
+    "sitemapLocation":  "sitemap.json",
+    "style":  "v2",
+    "lazyCodeLoading":  "requiredComponents"
+}

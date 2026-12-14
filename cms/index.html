@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>未来志 | 数据管理中心</title>
+<script src="https://static.cloudbase.net/cloudbase-js-sdk/latest/cloudbase.full.js?v=1"></script>
+<style>
+*{box-sizing:border-box}
+:root{
+ --aqua:#a9e2df;
+ --light:#edf8f7;
+ --deep:#205b5a;
+ --gold:#c4aa70;
+ --muted:#718b8a;
+ --line:#dbe8e6;
+}
+body{
+ margin:0;background:#f3f8f7;color:#254342;
+ font:14px "Microsoft YaHei",Arial,sans-serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+.hidden{display:none!important}
+#login{
+ min-height:100vh;display:grid;place-items:center;
+ background:linear-gradient(135deg,#e7f8f6,#a9e2df);
+}
+.login-card{
+ width:min(420px,92vw);background:white;
+ padding:40px;border-radius:16px;
+ box-shadow:0 12px 45px #205b5a15;
+}
+.brand{font-size:28px;font-weight:bold;color:var(--deep)}
+.english{font-size:10px;letter-spacing:3px;color:var(--muted)}
+.gold{width:44px;height:3px;background:var(--gold);margin:16px 0}
+input,select{
+ border:1px solid var(--line);border-radius:6px;
+ padding:10px;background:white;color:#254342;
+}
+.login-card input{width:100%;margin:7px 0}
+.btn{
+ border:0;border-radius:6px;background:#247e7c;
+ color:white;padding:10px 18px;
+}
+.secondary{
+ background:white;color:var(--deep);
+ border:1px solid var(--line);
+}
+.login-card .btn{width:100%;margin-top:12px}
+#loginMessage,#message{
+ color:#986447;white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+#cms{min-height:100vh}
+aside{
+ width:224px;position:fixed;top:0;bottom:0;
+ background:linear-gradient(180deg,#dff4f1,#f0f8f7);
+ border-right:1px solid var(--line);
+ padding:24px 14px;overflow:auto;
+}
+aside .brand{padding-left:12px}
+aside .english{padding-left:12px}
+.nav-label{
+ font-size:11px;color:var(--muted);
+ margin:20px 12px 6px;
+}
+.nav{
+ display:block;width:100%;border:0;
+ text-align:left;background:transparent;
+ padding:9px 12px;color:var(--deep);
+ border-radius:6px;margin:2px 0;
+}
+.nav:hover,.nav.active{background:#bfe8e4}
+main{margin-left:224px;padding:26px 30px}
+header{
+ display:flex;align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--line);
+ padding-bottom:16px;margin-bottom:24px;
+}
+h1{font-size:24px;margin:0;color:var(--deep)}
+h2{font-size:17px;color:var(--deep)}
+.userbar{display:flex;gap:12px;align-items:center}
+.metrics{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(165px,1fr));
+ gap:14px;
+}
+.metric{
+ background:white;border:1px solid var(--line);
+ padding:20px;border-radius:10px;
+}
+.metric span{color:var(--muted)}
+.metric strong{
+ display:block;font-size:30px;
+ color:var(--deep);margin-top:8px;
+}
+.toolbar{
+ display:flex;gap:10px;flex-wrap:wrap;
+ margin-bottom:16px;
+}
+.toolbar input{min-width:220px;flex:1}
+.table-wrap{
+ overflow:auto;background:white;
+ border:1px solid var(--line);
+ border-radius:8px;max-height:70vh;
+}
+table{border-collapse:collapse;width:100%;white-space:nowrap}
+th,td{
+ padding:12px 14px;text-align:left;
+ border-bottom:1px solid #e8efee;
+}
+th{
+ position:sticky;top:0;
+ background:#e3f2ef;color:var(--deep);
+}
+td{max-width:340px;overflow:hidden;text-overflow:ellipsis}
+tr:hover td{background:#f3faf9}
+.pagination{
+ display:flex;align-items:center;
+ justify-content:flex-end;gap:12px;
+ margin-top:16px;
+}
+.note{color:var(--muted);font-size:12px;margin:16px 0}
+</style>
+</head>
+<body>
+
+<section id="login">
+ <div class="login-card">
+  <div class="english">FUTURE EXPLORER</div>
+  <div class="brand">未来志</div>
+  <div class="gold"></div>
+  <h2>数据管理中心</h2>
+  <form id="loginForm">
+   <input id="username" placeholder="用户名"
+          autocomplete="username" required>
+   <input id="password" type="password"
+          placeholder="密码"
+          autocomplete="current-password" required>
+   <button class="btn" id="loginButton">登录</button>
+  </form>
+  <p id="loginMessage"></p>
+ </div>
+</section>
+
+<section id="cms" class="hidden">
+ <aside>
+  <div class="english">FUTURE EXPLORER</div>
+  <div class="brand">未来志</div>
+  <div id="navigation"></div>
+ </aside>
+ <main>
+  <header>
+   <h1 id="pageTitle">数据概览</h1>
+   <div class="userbar">
+    <span id="identity"></span>
+    <button class="btn secondary" id="logout">退出</button>
+   </div>
+  </header>
+  <div id="message"></div>
+  <section id="dashboard"></section>
+  <section id="records" class="hidden">
+   <form class="toolbar" id="searchForm">
+    <input id="keyword" placeholder="搜索关键词">
+    <select id="statusFilter">
+     <option value="">全部状态</option>
+     <option value="draft">草稿</option>
+     <option value="published">已发布</option>
+     <option value="archived">已归档</option>
+    </select>
+    <select id="pageSize">
+     <option value="30">30条/页</option>
+     <option value="50">50条/页</option>
+     <option value="100">100条/页</option>
+    </select>
+    <button class="btn">搜索</button>
+   </form>
+   <div class="table-wrap">
+    <table id="dataTable"></table>
+   </div>
+   <div class="pagination">
+    <span id="pageInfo"></span>
+    <button class="btn secondary" id="prev">上一页</button>
+    <button class="btn secondary" id="next">下一页</button>
+   </div>
+  </section>
+  <p class="note">CMS V0.2 · 当前为只读模式</p>
+ </main>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const app=cloudbase.init({
+ env:"YOUR_CLOUDBASE_ENV_ID",
+ region:"ap-shanghai"
+});
+
+const auth=typeof app.auth==="function"?app.auth():app.auth;
+
+let user=null;
+let current=null;
+let page=1;
+let total=null;
+let lastLength=0;
+let requestId=0;
+
+const groups=[
+ ["工作台",[
+  ["dashboard","数据概览"]
+ ]],
+ ["基础资料",[
+  ["schools","学校管理"],
+  ["majors","专业管理"],
+  ["school_majors","学校 × 专业"],
+  ["major_catalog_versions","专业目录历史"]
+ ]],
+ ["录取数据",[
+  ["admission_programs","招生项目"],
+  ["admission_program_majors","招生专业关联"],
+  ["admission_groups","院校专业组"],
+  ["admission_quotas","招生计划"],
+  ["admission_scores","录取分数"],
+  ["score_distributions","高考一分一段"]
+ ]],
+ ["就业与薪资",[
+  ["employment_records","就业去向"],
+  ["salary_records","校招薪资","campus"],
+  ["salary_records","社招薪资","social"],
+  ["major_careers","专业就业方向"],
+  ["careers","职业管理"],
+  ["companies","企业管理"]
+ ]],
+ ["系统管理",[
+  ["data_sources","数据来源"],
+  ["cms_change_requests","审核中心",null,true],
+  ["cms_users","用户权限",null,true],
+  ["cms_audit_logs","操作日志",null,true]
+ ]]
+];
+
+const statusTables=new Set([
+ "schools","majors","school_majors",
+ "admission_programs","admission_groups",
+ "admission_quotas","admission_scores",
+ "score_distributions","careers","companies",
+ "major_careers","employment_records","salary_records"
+]);
+
+const labels={
+ id:"记录ID",name:"名称",official_code:"官方代码",
+ short_name:"简称",english_name:"英文名称",
+ school_id:"学校ID",major_id:"专业ID",
+ program_id:"招生项目ID",group_id:"专业组ID",
+ career_id:"职业ID",company_id:"企业ID",
+ source_id:"来源ID",school_major_id:"学校专业ID",
+ province:"省份",city:"城市",category:"类别",
+ subcategory:"细分类别",description:"说明",
+ department:"院系",campus:"校区",
+ program_name:"项目名称",status:"状态",
+ created_at:"创建时间",updated_at:"更新时间",
+ is_985:"985",is_211:"211",website:"官方网站",
+ admission_year:"招生年份",exam_year:"考试年份",
+ admission_batch:"招生批次",group_code:"专业组代码",
+ subject_requirements:"选科要求",
+ planned_quota:"计划人数",actual_enrollment:"实际录取",
+ official_program_name:"官方招生专业名称",
+ official_program_code:"招生专业代码",
+ min_score:"最低分",max_score:"最高分",
+ avg_score:"平均分",score_display:"分数显示",
+ rank_lower_bound:"位次下限",
+ rank_upper_bound:"位次上限",
+ score:"分数",candidate_count:"同分人数",
+ cumulative_count:"累计人数",
+ industry:"行业",education_level:"学历",
+ graduation_year:"毕业年份",
+ employee_count:"就业人数",sample_count:"样本数",
+ share_pct:"占比(%)",data_year:"数据年份",
+ recruitment_type:"招聘类型",
+ experience_min:"最低经验年数",
+ experience_max:"最高经验年数",
+ annual_salary_min_cny:"最低年薪(元)",
+ annual_salary_max_cny:"最高年薪(元)",
+ annual_salary_avg_cny:"平均年薪(元)",
+ annual_salary_median_cny:"中位年薪(元)",
+ salary_basis:"薪资口径",
+ title:"标题",publisher:"发布机构",
+ source_url:"来源链接",remarks:"备注",
+ display_name:"显示名称",role:"角色",
+ is_active:"启用",action:"操作",
+ table_name:"数据表"
+};
+
+const translations={
+ draft:"草稿",published:"已发布",
+ archived:"已归档",campus:"校招",
+ social:"社招",admin:"管理员",editor:"编辑者",
+ pending:"待审核",approved:"已批准",
+ rejected:"已驳回",cancelled:"已取消"
+};
+
+async function api(data){
+ const response=await app.callFunction({
+  name:"futureAdmin",data,parse:true
+ });
+ let result=response.result;
+ if(typeof result==="string")result=JSON.parse(result);
+ if(!result?.ok){
+  throw new Error(
+   result?.message||result?.code||"请求失败"
+  );
+ }
+ return result;
+}
+
+$("loginForm").onsubmit=async e=>{
+ e.preventDefault();
+ $("loginButton").disabled=true;
+ $("loginMessage").textContent="正在验证身份...";
+ try{
+  const {data,error}=await auth.signInWithPassword({
+   username:$("username").value.trim(),
+   password:$("password").value
+  });
+  if(error)throw new Error(error.message);
+  if(!data?.user)throw new Error("未取得登录身份");
+  const result=await api({action:"me"});
+  user=result.user;
+  $("password").value="";
+  $("identity").textContent=
+   user.displayName+" · "+user.role;
+  $("login").classList.add("hidden");
+  $("cms").classList.remove("hidden");
+  buildNavigation();
+  openPage(["dashboard","数据概览"]);
+ }catch(error){
+  $("loginMessage").textContent=error.message;
+  try{await auth.signOut()}catch{}
+ }finally{
+  $("loginButton").disabled=false;
+ }
+};
+
+$("logout").onclick=async()=>{
+ try{await auth.signOut()}finally{location.reload()}
+};
+
+function buildNavigation(){
+ const nav=$("navigation");
+ nav.replaceChildren();
+ for(const [label,items] of groups){
+  const heading=document.createElement("div");
+  heading.className="nav-label";
+  heading.textContent=label;
+  nav.append(heading);
+  for(const item of items){
+   if(item[3]&&user.role!=="admin")continue;
+   const b=document.createElement("button");
+   b.className="nav";
+   b.textContent=item[1];
+   b.onclick=()=>openPage(item);
+   nav.append(b);
+  }
+ }
+}
+
+function openPage(item){
+ current=item;
+ page=1;
+ $("pageTitle").textContent=item[1];
+ $("keyword").value="";
+ $("statusFilter").value="";
+ $("message").textContent="";
+ document.querySelectorAll(".nav").forEach(b=>{
+  b.classList.toggle("active",b.textContent===item[1]);
+ });
+ const dashboard=item[0]==="dashboard";
+ $("dashboard").classList.toggle("hidden",!dashboard);
+ $("records").classList.toggle("hidden",dashboard);
+ $("statusFilter").classList.toggle(
+  "hidden",!statusTables.has(item[0])
+ );
+ if(dashboard)loadDashboard();
+ else loadRecords();
+}
+
+async function loadDashboard(){
+ const id=++requestId;
+ $("dashboard").replaceChildren();
+ $("message").textContent="正在读取数据...";
+ try{
+  const result=await api({action:"dashboard"});
+  if(id!==requestId)return;
+  const metrics=document.createElement("div");
+  metrics.className="metrics";
+  for(const [key,value] of Object.entries(result.counts)){
+   const card=document.createElement("div");
+   card.className="metric";
+   const label=document.createElement("span");
+   label.textContent=groups.flatMap(g=>g[1])
+    .find(i=>i[0]===key)?.[1]||key;
+   if(key==="salary_records")label.textContent="薪资记录";
+   const number=document.createElement("strong");
+   number.textContent=value==null?"—":Number(value).toLocaleString();
+   card.append(label,number);
+   metrics.append(card);
+  }
+  $("dashboard").append(metrics);
+  $("message").textContent="";
+ }catch(error){
+  if(id===requestId)$("message").textContent=error.message;
+ }
+}
+
+function display(value,key){
+ if(value===null||value===undefined)return "—";
+ if(typeof value==="boolean")return value?"是":"否";
+ if(typeof value==="object")return JSON.stringify(value);
+ if(["status","role","recruitment_type"].includes(key))
+  return translations[value]||String(value);
+ return String(value);
+}
+
+function renderTable(rows){
+ const table=$("dataTable");
+ table.replaceChildren();
+ if(!rows.length){
+  const tr=table.insertRow();
+  tr.insertCell().textContent="暂无数据";
+  return;
+ }
+ const keys=Object.keys(rows[0]).sort((a,b)=>{
+  const rank=k=>k==="id"?2:
+   ["created_at","updated_at"].includes(k)?1:0;
+  return rank(a)-rank(b);
+ });
+ const head=table.createTHead().insertRow();
+ for(const key of keys){
+  const th=document.createElement("th");
+  th.textContent=labels[key]||key;
+  head.append(th);
+ }
+ const body=table.createTBody();
+ for(const row of rows){
+  const tr=body.insertRow();
+  for(const key of keys){
+   const td=tr.insertCell();
+   td.textContent=display(row[key],key);
+   td.title=td.textContent;
+  }
+ }
+}
+
+async function loadRecords(){
+ const id=++requestId;
+ $("message").textContent="正在读取数据...";
+ $("dataTable").replaceChildren();
+ $("prev").disabled=true;
+ $("next").disabled=true;
+ $("pageInfo").textContent="";
+ const size=Number($("pageSize").value);
+ try{
+  const result=await api({
+   action:"list",
+   table:current[0],
+   recruitmentType:current[2]||"",
+   keyword:$("keyword").value,
+   status:$("statusFilter").value,
+   page,pageSize:size
+  });
+  if(id!==requestId)return;
+  total=result.total;
+  lastLength=result.rows.length;
+  renderTable(result.rows);
+  $("pageInfo").textContent=total==null
+   ?"第 "+page+" 页"
+   :"共 "+total+" 条 · 第 "+page+" / "+
+     Math.max(1,Math.ceil(total/size))+" 页";
+  $("prev").disabled=page<=1;
+  $("next").disabled=total==null
+   ?lastLength<size:page*size>=total;
+  $("message").textContent="";
+ }catch(error){
+  if(id===requestId)$("message").textContent=error.message;
+ }
+}
+
+$("searchForm").onsubmit=e=>{
+ e.preventDefault();page=1;loadRecords();
+};
+$("pageSize").onchange=()=>{
+ page=1;loadRecords();
+};
+$("statusFilter").onchange=()=>{
+ page=1;loadRecords();
+};
+$("prev").onclick=()=>{
+ if(page>1){page--;loadRecords()}
+};
+$("next").onclick=()=>{
+ page++;loadRecords();
+};
+</script>
+<style>
+#editorDialog{
+ width:min(860px,94vw);
+ max-height:90vh;
+ border:1px solid #dbe8e6;
+ border-radius:14px;
+ padding:26px;
+ color:#254342;
+ box-shadow:0 20px 70px #205b5a30;
+}
+#editorDialog::backdrop{background:#153b3b55}
+.editor-head,.editor-footer{
+ display:flex;align-items:center;
+ justify-content:space-between;gap:12px;
+}
+.editor-head{border-bottom:1px solid #dbe8e6}
+.editor-footer{
+ border-top:1px solid #dbe8e6;
+ padding-top:16px;margin-top:20px;
+}
+#editorFields{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:16px;margin:20px 0;
+}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-weight:600;color:#205b5a}
+.field input,.field select,.field textarea{width:100%}
+.field textarea{
+ min-height:90px;resize:vertical;
+ border:1px solid #dbe8e6;
+ border-radius:6px;padding:10px;font:inherit;
+}
+.field.wide{grid-column:1/-1}
+.field small{color:#718b8a;font-size:11px}
+.required{color:#a65d42}
+#editorMessage{color:#986447;white-space:pre-wrap}
+.edit-btn{
+ background:#e1f3f0;color:#205b5a;
+ border:0;border-radius:5px;padding:6px 12px;
+}
+.option-search{display:flex;gap:6px}
+.option-search input{min-width:0;flex:1}
+@media(max-width:650px){
+ #editorFields{grid-template-columns:1fr}
+}
+</style>
+
+<dialog id="editorDialog">
+ <div class="editor-head">
+  <h2 id="editorTitle">编辑数据</h2>
+  <button class="btn secondary" id="closeEditor">关闭</button>
+ </div>
+ <p class="note">
+  提交后进入审核中心，不会直接覆盖正式数据。
+ </p>
+ <form id="editorForm">
+  <div id="editorFields"></div>
+  <p id="editorMessage"></p>
+  <div class="editor-footer">
+   <span class="note">* 为必填字段</span>
+   <button class="btn" id="submitEditor">提交审核</button>
+  </div>
+ </form>
+</dialog>
+
+<script>
+const editableTables=new Set([
+ "schools","majors","school_majors",
+ "major_catalog_versions","admission_programs",
+ "admission_program_majors","admission_groups",
+ "admission_quotas","admission_scores",
+ "score_distributions","careers","companies",
+ "major_careers","employment_records",
+ "salary_records","data_sources"
+]);
+
+const relations={
+ school_id:"schools",
+ major_id:"majors",
+ career_id:"careers",
+ company_id:"companies",
+ source_id:"data_sources",
+ program_id:"admission_programs",
+ group_id:"admission_groups"
+};
+
+Object.assign(labels,{
+ tuition_cny:"学费（元）",
+ logo_url:"学校标识链接",
+ duration_years:"学制（年）",
+ degree_type:"学位类型",
+ catalog_year:"目录年份",
+ official_notes:"官方说明",
+ discipline_code:"学科代码",
+ category_code:"专业类代码",
+ previous_code:"原专业代码",
+ is_special_major:"特设专业",
+ is_controlled_major:"国家控制布点专业",
+ official_raw_text:"官方原文",
+ source_document:"来源文件",
+ source_page:"来源页码",
+ source_published_date:"来源发布日期",
+ institution_code:"院校代码",
+ group_name:"专业组名称",
+ duration_text:"学制说明",
+ program_type:"项目类型",
+ training_features:"培养特色",
+ research_directions:"研究方向",
+ direction_name:"专业方向",
+ relation_type:"关联类型",
+ destination_type:"就业去向类型",
+ statistic_type:"统计类型",
+ company_type:"企业性质",
+ headquarters_city:"总部城市",
+ source_type:"来源类型",
+ published_date:"发布日期",
+ accessed_date:"查阅日期",
+ reference_detail:"来源详细说明",
+ score_type:"分数类型",
+ score_operator:"分数比较符",
+ rank_method:"位次计算方式",
+ min_rank:"最低位次",
+ admitted_count:"录取人数",
+ distribution_type:"成绩分布类型"
+});
+
+let editorState=null;
+let editorToken=0;
+
+const addButton=document.createElement("button");
+addButton.type="button";
+addButton.className="btn";
+addButton.textContent="＋ 新增";
+addButton.onclick=()=>openEditor(null);
+$("searchForm").append(addButton);
+
+const originalOpenPage=openPage;
+
+openPage=function(item){
+ addButton.classList.toggle(
+  "hidden",!editableTables.has(item[0])
+ );
+ originalOpenPage(item);
+};
+
+const originalRenderTable=renderTable;
+
+renderTable=function(rows){
+ originalRenderTable(rows);
+
+ if(!current||!editableTables.has(current[0])||
+    !rows.length)return;
+
+ const table=$("dataTable");
+ const th=document.createElement("th");
+ th.textContent="操作";
+ table.tHead.rows[0].insertBefore(
+  th,table.tHead.rows[0].firstChild
+ );
+
+ Array.from(table.tBodies[0].rows).forEach((tr,i)=>{
+  const td=tr.insertCell(0);
+  const b=document.createElement("button");
+  b.className="edit-btn";
+  b.textContent="编辑";
+  b.onclick=()=>openEditor(rows[i]);
+  td.append(b);
+ });
+};
+
+function makeOption(value,text){
+ const o=document.createElement("option");
+ o.value=value;
+ o.textContent=text;
+ return o;
+}
+
+async function loadOptions(table,keyword,select){
+ const old=select.value;
+ const result=await api({
+  action:"options",table,keyword
+ });
+
+ const oldText=select.selectedOptions[0]?.textContent;
+ select.replaceChildren(makeOption("","请选择"));
+
+ if(old&&!result.options.some(o=>o.value===old)){
+  select.append(makeOption(old,oldText||old));
+ }
+
+ for(const o of result.options){
+  select.append(makeOption(o.value,o.label||o.value));
+ }
+
+ select.value=old;
+}
+
+function createField(f,row,state){
+ const key=f.column_name;
+ const value=row?.[key];
+ const type=f.data_type;
+
+ const wrap=document.createElement("div");
+ wrap.className="field";
+
+ const label=document.createElement("label");
+ label.textContent=labels[key]||key;
+
+ const required=f.is_nullable==="NO"&&
+  f.column_default===null;
+
+ if(required){
+  const mark=document.createElement("span");
+  mark.className="required";
+  mark.textContent=" *";
+  label.append(mark);
+ }
+
+ wrap.append(label);
+
+ let control;
+
+ if(relations[key]){
+  control=document.createElement("select");
+  control.append(makeOption("","请选择"));
+
+  if(value!=null){
+   control.append(makeOption(String(value),String(value)));
+   control.value=String(value);
+  }
+
+  const search=document.createElement("div");
+  search.className="option-search";
+
+  const input=document.createElement("input");
+  input.placeholder="输入名称搜索";
+
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="btn secondary";
+  button.textContent="查找";
+
+  button.onclick=async()=>{
+   button.disabled=true;
+   try{
+    await loadOptions(relations[key],input.value,control);
+   }catch(e){
+    $("editorMessage").textContent=e.message;
+   }finally{
+    button.disabled=false;
+   }
+  };
+
+  search.append(input,button);
+  wrap.append(search);
+
+  loadOptions(relations[key],"",control)
+   .catch(e=>{
+    if(editorState===state)
+     $("editorMessage").textContent=e.message;
+   });
+
+ }else if(type==="boolean"){
+  control=document.createElement("select");
+  control.append(
+   makeOption("","未填写"),
+   makeOption("true","是"),
+   makeOption("false","否")
+  );
+
+ }else if(key==="recruitment_type"){
+  control=document.createElement("select");
+  control.append(
+   makeOption("","请选择"),
+   makeOption("campus","校招"),
+   makeOption("social","社招")
+  );
+
+ }else if([
+  "description","remarks","official_raw_text",
+  "official_notes","training_features",
+  "research_directions","reference_detail"
+ ].includes(key)){
+  control=document.createElement("textarea");
+  wrap.classList.add("wide");
+
+ }else{
+  control=document.createElement("input");
+
+  if(["integer","numeric","bigint","smallint"].includes(type)){
+   control.type="number";
+   control.step=type==="numeric"?"any":"1";
+  }else if(type==="date"){
+   control.type="date";
+  }else{
+   control.type="text";
+  }
+ }
+
+ if(value!=null)control.value=String(value);
+
+ if(!row&&key==="recruitment_type"&&current[2]){
+  control.value=current[2];
+ }
+
+ control.required=required;
+ control.dataset.field=key;
+ wrap.append(control);
+
+ const help=document.createElement("small");
+ help.textContent=key+
+  (f.column_default?" · 留空使用数据库默认值":"");
+ wrap.append(help);
+
+ state.fields.push({
+  definition:f,
+  control,
+  initial:control.value
+ });
+
+ return wrap;
+}
+
+async function openEditor(row){
+ const token=++editorToken;
+ const state={
+  table:current[0],
+  row,
+  fields:[]
+ };
+
+ editorState=state;
+
+ $("editorTitle").textContent=
+  (row?"编辑 · ":"新增 · ")+current[1];
+
+ $("editorFields").replaceChildren();
+ $("editorMessage").textContent="正在读取字段定义...";
+ $("submitEditor").disabled=true;
+
+ if(!$("editorDialog").open)
+  $("editorDialog").showModal();
+
+ try{
+  const result=await api({
+   action:"schema",table:state.table
+  });
+
+  if(token!==editorToken)return;
+
+  for(const f of result.fields.filter(f=>f.editable)){
+   $("editorFields").append(createField(f,row,state));
+  }
+
+  $("editorMessage").textContent="";
+  $("submitEditor").disabled=false;
+
+ }catch(e){
+  if(token===editorToken)
+   $("editorMessage").textContent=e.message;
+ }
+}
+
+$("closeEditor").onclick=()=>{
+ editorToken++;
+ editorState=null;
+ $("editorDialog").close();
+};
+
+$("editorDialog").addEventListener("cancel",()=>{
+ editorToken++;
+ editorState=null;
+});
+
+$("editorForm").onsubmit=async e=>{
+ e.preventDefault();
+
+ const state=editorState;
+ if(!state)return;
+
+ const data={};
+
+ for(const {definition:f,control,initial} of state.fields){
+  const value=control.value;
+
+  if(state.row&&value===initial)continue;
+
+  if(!state.row&&value==="")continue;
+
+  data[f.column_name]=value===""?null:value;
+ }
+
+ if(!Object.keys(data).length){
+  $("editorMessage").textContent="没有需要提交的修改";
+  return;
+ }
+
+ $("submitEditor").disabled=true;
+ $("editorMessage").textContent="正在提交审核...";
+
+ try{
+  const result=await api({
+   action:"submitChange",
+   table:state.table,
+   operation:state.row?"update":"insert",
+   recordId:state.row?.id,
+   data
+  });
+
+  if(editorState!==state)return;
+
+  $("editorDialog").close();
+  editorState=null;
+  $("message").textContent=
+   result.message||"修改申请已提交";
+
+ }catch(e){
+  if(editorState===state)
+   $("editorMessage").textContent=e.message;
+ }finally{
+  $("submitEditor").disabled=false;
+ }
+};
+
+document.querySelector("main > .note").textContent=
+ "CMS V0.3 · 数据维护及审核申请";
+</script>
+<style>
+#reviewDialog{
+ width:min(1000px,94vw);
+ max-height:90vh;
+ border:1px solid #dbe8e6;
+ border-radius:14px;
+ padding:26px;
+ color:#254342;
+}
+#reviewDialog::backdrop{
+ background:#153b3b55;
+}
+.review-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:16px;
+}
+.review-panel{
+ background:#f5faf9;
+ border:1px solid #dbe8e6;
+ border-radius:8px;
+ padding:16px;
+ min-width:0;
+}
+.review-value{
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ padding:10px 0;
+}
+.review-field{
+ border-bottom:1px solid #dbe8e6;
+ margin-bottom:12px;
+}
+.review-field strong{
+ color:#205b5a;
+}
+#reviewComment{
+ width:100%;
+ min-height:90px;
+ padding:12px;
+ border:1px solid #dbe8e6;
+ border-radius:6px;
+ font:inherit;
+ resize:vertical;
+}
+.review-actions{
+ display:flex;
+ justify-content:flex-end;
+ gap:12px;
+ margin-top:16px;
+}
+.reject-btn{
+ background:#a66b59;
+ color:white;
+}
+#reviewMessage{
+ color:#986447;
+ white-space:pre-wrap;
+}
+@media(max-width:700px){
+ .review-grid{grid-template-columns:1fr}
+}
+</style>
+
+<dialog id="reviewDialog">
+ <div class="editor-head">
+  <h2>修改申请审核</h2>
+  <button class="btn secondary" id="closeReview">
+   关闭
+  </button>
+ </div>
+
+ <p id="reviewMeta" class="note"></p>
+
+ <div class="review-grid">
+  <div class="review-panel">
+   <h2>修改前</h2>
+   <div id="reviewBefore"></div>
+  </div>
+  <div class="review-panel">
+   <h2>修改后</h2>
+   <div id="reviewAfter"></div>
+  </div>
+ </div>
+
+ <h2>审核意见</h2>
+ <textarea id="reviewComment"
+  maxlength="2000"
+  placeholder="填写审核意见，驳回时必填">
+ </textarea>
+
+ <p id="reviewMessage"></p>
+
+ <div class="review-actions">
+  <button class="btn reject-btn" id="rejectReview">
+   驳回
+  </button>
+  <button class="btn" id="approveReview">
+   批准
+  </button>
+ </div>
+</dialog>
+
+<script>
+Object.assign(labels,{
+ operation:"操作类型",
+ record_id:"关联记录",
+ before_data:"修改前数据",
+ proposed_data:"申请修改内容",
+ after_data:"修改后数据",
+ submitted_by:"提交人",
+ reviewed_by:"审核人",
+ submitted_at:"提交时间",
+ reviewed_at:"审核时间",
+ review_comment:"审核意见",
+ actor_id:"操作人"
+});
+
+Object.assign(translations,{
+ insert:"新增",
+ update:"修改",
+ archive:"归档",
+ approve:"批准",
+ reject:"驳回"
+});
+
+let reviewRow=null;
+let reviewBusy=false;
+
+const previousRenderTable=renderTable;
+
+renderTable=function(rows){
+ previousRenderTable(rows);
+
+ if(current?.[0]!=="cms_change_requests"||
+    user?.role!=="admin"||
+    !rows.length)return;
+
+ const table=$("dataTable");
+ const th=document.createElement("th");
+ th.textContent="审核操作";
+
+ table.tHead.rows[0].insertBefore(
+  th,table.tHead.rows[0].firstChild
+ );
+
+ Array.from(table.tBodies[0].rows).forEach((tr,i)=>{
+  const td=tr.insertCell(0);
+  const row=rows[i];
+
+  const b=document.createElement("button");
+  b.className="edit-btn";
+  b.textContent=row.status==="pending"?"审核":"查看";
+  b.onclick=()=>openReview(row);
+  td.append(b);
+ });
+};
+
+function parseObject(value){
+ if(typeof value==="string"){
+  try{return JSON.parse(value)}catch{return {}}
+ }
+ return value||{};
+}
+
+function renderReviewFields(target,keys,data){
+ target.replaceChildren();
+
+ for(const key of keys){
+  const wrap=document.createElement("div");
+  wrap.className="review-field";
+
+  const name=document.createElement("strong");
+  name.textContent=labels[key]||key;
+
+  const value=document.createElement("div");
+  value.className="review-value";
+  value.textContent=display(data[key],key);
+
+  wrap.append(name,value);
+  target.append(wrap);
+ }
+
+ if(!keys.length){
+  target.textContent="无字段变更";
+ }
+}
+
+function openReview(row){
+ if(reviewBusy)return;
+
+ reviewRow=row;
+
+ const before=parseObject(row.before_data);
+ const proposed=parseObject(row.proposed_data);
+
+ const keys=Object.keys(proposed);
+
+ const tableLabel=groups.flatMap(g=>g[1])
+  .find(i=>i[0]===row.table_name)?.[1]
+  ||row.table_name;
+
+ $("reviewMeta").textContent=
+  tableLabel+" · "+
+  (translations[row.operation]||row.operation)+" · "+
+  (translations[row.status]||row.status);
+
+ renderReviewFields($("reviewBefore"),keys,before);
+ renderReviewFields($("reviewAfter"),keys,proposed);
+
+ $("reviewComment").value=row.review_comment||"";
+ $("reviewMessage").textContent="";
+
+ const pending=row.status==="pending";
+
+ $("approveReview").classList.toggle("hidden",!pending);
+ $("rejectReview").classList.toggle("hidden",!pending);
+ $("reviewComment").readOnly=!pending;
+
+ $("reviewDialog").showModal();
+}
+
+$("closeReview").onclick=()=>{
+ if(!reviewBusy)$("reviewDialog").close();
+};
+
+$("reviewDialog").addEventListener("cancel",e=>{
+ if(reviewBusy)e.preventDefault();
+});
+
+async function submitReview(decision){
+ if(!reviewRow||reviewBusy||
+    reviewRow.status!=="pending")return;
+
+ const comment=$("reviewComment").value.trim();
+
+ if(decision==="reject"&&!comment){
+  $("reviewMessage").textContent="请填写驳回原因";
+  return;
+ }
+
+ const confirmed=window.confirm(
+  decision==="approve"
+   ?"确认批准？正式业务数据将被更新。"
+   :"确认驳回该申请？"
+ );
+
+ if(!confirmed)return;
+
+ reviewBusy=true;
+
+ $("approveReview").disabled=true;
+ $("rejectReview").disabled=true;
+ $("closeReview").disabled=true;
+ $("reviewMessage").textContent="正在处理...";
+
+ try{
+  const result=await api({
+   action:"reviewChange",
+   requestId:reviewRow.id,
+   decision,
+   comment
+  });
+
+  $("reviewDialog").close();
+  reviewRow=null;
+
+  await loadRecords();
+
+  $("message").textContent=result.message;
+
+ }catch(e){
+  $("reviewMessage").textContent=e.message;
+ }finally{
+  reviewBusy=false;
+  $("approveReview").disabled=false;
+  $("rejectReview").disabled=false;
+  $("closeReview").disabled=false;
+ }
+}
+
+$("approveReview").onclick=()=>submitReview("approve");
+$("rejectReview").onclick=()=>submitReview("reject");
+
+document.querySelector("main > .note").textContent=
+ "CMS V0.4 · 数据维护与审核管理";
+</script>
+</body>
+</html>
+
+

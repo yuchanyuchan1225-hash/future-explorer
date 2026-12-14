@@ -1,0 +1,72 @@
+<view class="home">
+  <image
+    class="home-background"
+    src="../../images/brand/home_bg.jpg"
+    mode="aspectFill"
+  />
+  <view class="home-shade"></view>
+<view class="home-content">
+
+  <view class="brand">未来志</view>
+         <view class="brand-en">FUTURE EXPLORER</view>
+         <view class="brand-line"></view>
+
+  <view class="hero">
+    <view class="headline">
+      <text>择校一驿，</text>
+      <text>择业一程，</text>
+      <text>合而观之方成全图。</text>
+    </view>
+
+    <view class="subtitle">
+      学校 · 专业 · 职业 · 企业
+    </view>
+  </view>
+
+  <view class="search-area">
+
+    <view class="search-box">
+      <view class="search-icon"></view>
+      <input
+        class="keyword-input"
+        placeholder="学校、专业、职业或关键词"
+        placeholder-class="placeholder"
+        value="{{keyword}}"
+        bindinput="onKeywordInput"
+        bindconfirm="searchKeyword"
+        confirm-type="search"
+      />
+      <view class="arrow" bindtap="searchKeyword">→</view>
+    </view>
+
+    <view class="score-title">按分数区间探索</view>
+
+    <view class="search-box">
+      <input
+        class="score-input"
+        type="number"
+        maxlength="3"
+        placeholder="最低分"
+        placeholder-class="placeholder"
+        bindinput="onMinInput"
+      />
+      <text class="score-divider">—</text>
+      <input
+        class="score-input"
+        type="number"
+        maxlength="3"
+        placeholder="最高分"
+        placeholder-class="placeholder"
+        bindinput="onMaxInput"
+      />
+      <view class="arrow" bindtap="searchScore">→</view>
+    </view>
+
+    <view class="score-note">
+      某市 · 历年录取参考
+    </view>
+
+  </view>
+
+</view>
+</view>

@@ -1,0 +1,82 @@
+.favorite {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.favorite-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.remove {
+  font-size: 23rpx;
+  color: #657E83;
+  flex-shrink: 0;
+}
+/* V0.7 Beta */
+.favorite-empty-icon {
+  font-size: 84rpx;
+  color: #89CED2;
+  line-height: 1.2;
+  margin-bottom: 24rpx;
+}
+.favorite-empty-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #103D46;
+  margin-bottom: 12rpx;
+}
+.favorite-empty-copy {
+  font-size: 25rpx;
+  color: #657E83;
+}
+.favorite-browse {
+  display: inline-block;
+  border: 1rpx solid #89CED2;
+  color: #007895;
+  border-radius: 10rpx;
+  padding: 16rpx 36rpx;
+  margin-top: 32rpx;
+}
+
+/* V0.8.1 Visual */
+
+.favorite-empty-icon {
+  color: #007895;
+  font-weight: 300;
+}
+
+.favorite-browse {
+  border-radius: 40rpx;
+  background: #F8FCFC;
+}
+
+/* V0.9.6 Visual */
+.favorite {
+  padding: 20rpx;
+}
+
+.favorite-empty-icon {
+  font-size: 68rpx;
+  margin-bottom: 18rpx;
+}
+
+.favorite-empty-title {
+  font-size: 28rpx;
+}
+
+.favorite-empty-copy {
+  font-size: 24rpx;
+}
+
+.favorite-browse {
+  font-size: 26rpx;
+  padding: 14rpx 32rpx;
+  margin-top: 24rpx;
+}
+
+.remove {
+  font-size: 22rpx;
+}

@@ -1,0 +1,15 @@
+{
+  "envId": "YOUR_CLOUDBASE_ENV_ID",
+  "functionRoot": "./",
+  "functions": [
+    {
+      "name": "futureAdmin",
+      "runtime": "Nodejs24.11",
+      "handler": "index.main",
+      "timeout": 3,
+      "memorySize": 1024,
+      "installDependency": false,
+      "dir": "."
+    }
+  ]
+}

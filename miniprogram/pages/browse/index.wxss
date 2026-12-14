@@ -1,0 +1,186 @@
+.categories {
+  display: flex;
+  border-bottom: 1rpx solid #D3E9E9;
+  margin-bottom: 20rpx;
+}
+
+.category {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  color: #526D73;
+  border-bottom: 4rpx solid transparent;
+}
+
+.active {
+  color: #007895;
+  font-weight: 600;
+  border-bottom-color: #007895;
+}
+
+.browse-input {
+  background: #F8FCFC;
+  border: 1rpx solid #D3E9E9;
+  border-radius: 14rpx;
+  padding: 18rpx 24rpx;
+  height: 84rpx;
+  margin-bottom: 16rpx;
+}
+
+.list-caption {
+  color: #657E83;
+  font-size: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.school-card {
+  display: flex;
+  align-items: center;
+  padding: 20rpx;
+  margin-bottom: 12rpx;
+  background: #F8FCFC;
+  border: 1rpx solid #D3E9E9;
+  border-radius: 14rpx;
+}
+
+.stamp {
+  width: 88rpx;
+  height: 88rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #DDF2F2;
+  color: #007895;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-right: 20rpx;
+}
+
+.school-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.school-name {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.school-en {
+  font-size: 19rpx;
+  color: #657E83;
+  margin: 4rpx 0 8rpx;
+}
+
+.chevron {
+  font-size: 42rpx;
+  color: #007895;
+  margin-left: 12rpx;
+}
+/* V0.7 Beta */
+.stamp {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 24rpx;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.school-info {
+  flex: 1;
+  min-width: 0;
+}
+.school-name {
+  overflow-wrap: break-word;
+}
+
+/* V0.8.1 Visual */
+
+.categories {
+  background: #DDF2F2;
+  border: none;
+  border-radius: 40rpx;
+  padding: 6rpx;
+}
+
+.category {
+  border: none;
+  border-radius: 36rpx;
+  padding: 14rpx 0;
+  font-size: 26rpx;
+}
+
+.category.active {
+  background: #007895;
+  color: #FFFFFF;
+}
+
+.browse-input {
+  border-radius: 48rpx;
+  background: #F8FCFC;
+}
+
+.school-card {
+  border-radius: 22rpx;
+  box-shadow: 0 4rpx 16rpx rgba(16,61,70,.035);
+}
+
+.stamp {
+  background: #EAF6F6;
+  border: 2rpx solid #89CED2;
+  border-radius: 50%;
+  color: #007895;
+}
+
+/* V0.9.6 Visual */
+.browse-input {
+  height: 80rpx;
+  font-size: 26rpx;
+}
+
+.categories {
+  margin-bottom: 16rpx;
+}
+
+.category {
+  font-size: 26rpx;
+  padding: 12rpx 0;
+}
+
+.school-card {
+  padding: 18rpx;
+  border-radius: 20rpx;
+  margin-bottom: 12rpx;
+}
+
+.stamp {
+  width: 96rpx;
+  height: 96rpx;
+  font-size: 22rpx;
+  letter-spacing: 0;
+  margin-right: 18rpx;
+}
+
+.school-name {
+  font-size: 28rpx;
+  line-height: 1.4;
+}
+
+.school-en {
+  font-size: 20rpx;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+.list-caption {
+  font-size: 22rpx;
+  margin-bottom: 12rpx;
+}
+
+.chevron {
+  font-size: 34rpx;
+  flex-shrink: 0;
+}

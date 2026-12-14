@@ -1,0 +1,161 @@
+<block wx:if="{{mode === 'score'}}">
+  <view class="admission-page">
+
+    <view class="admission-heading">{{query}}</view>
+    <view class="admission-caption">
+      某市 · 2025–2026 · 本科普通批次
+    </view>
+
+    <view class="admission-notice">
+      院校专业组历史投档参考，非具体专业录取线。
+      ≥580分为公开区间，实际投档线未完整披露。
+    </view>
+
+    <view wx:if="{{loading && !items.length}}" class="admission-caption">
+      正在读取数据…
+    </view>
+
+    <view wx:if="{{error}}" bindtap="retry" class="admission-notice">
+      {{error}}
+    </view>
+
+    <view wx:if="{{items.length}}" class="admission-caption">
+      已收录匹配记录 {{total}} 条
+    </view>
+
+    <view wx:for="{{items}}" wx:key="group_id"
+      class="admission-card"
+      data-id="{{item.school_id}}"
+      bindtap="openAdmissionSchool">
+
+      <view class="admission-row">
+        <view class="admission-school">{{item.schoolName}}</view>
+        <view class="admission-year">{{item.admission_year}}</view>
+      </view>
+
+      <view class="admission-row">
+        <view>
+          <view class="admission-caption">
+            {{item.group_name}} · {{item.group_code}}
+          </view>
+          <view class="admission-caption">{{item.groupLabel}}</view>
+        </view>
+        <view class="admission-score">{{item.displayScore}}</view>
+      </view>
+
+      <view class="admission-rank">
+        {{item.rankLabel}}：{{item.displayRank}}
+      </view>
+
+      <view wx:if="{{item.score_operator === '>='}}"
+        class="admission-caption">
+        公开分数区间可能重叠
+      </view>
+    </view>
+
+    <view wx:if="{{!loading && !error && !items.length}}"
+      class="admission-notice">
+      暂未找到该区间的已收录投档记录
+    </view>
+
+    <view wx:if="{{hasMore && !loading}}"
+      class="admission-notice" bindtap="loadMore">
+      加载更多
+    </view>
+
+    <view class="admission-caption">
+      2025年部分特殊专业组数据整理中
+    </view>
+
+  </view>
+</block>
+<block wx:else>
+<view class="container">
+
+  <view class="section-label">SEARCH RESULTS</view>
+  <view class="page-title">{{query}}</view>
+
+  <view wx:if="{{items.length > 0}}" class="text-muted">
+    已收录匹配结果 {{total}} 项
+  </view>
+
+  <view
+    wx:for="{{items}}"
+    wx:key="id"
+    class="card"
+    data-id="{{item.id}}"
+    data-type="schoolMajor"
+    bindtap="openDetail"
+  >
+    <view class="text-secondary">{{item.schoolName}}</view>
+    <view class="section-title">{{item.majorName}}</view>
+    <view class="data-pending">专业录取及就业数据：整理中</view>
+  </view>
+
+  <view wx:if="{{!loading && !error && items.length === 0}}" class="card">
+    <view class="section-title">
+      {{mode === 'score' ? '录取分数数据整理中' : '暂未找到直接匹配的专业'}}
+    </view>
+    <view class="text-secondary">
+      专业及录取数据正在整理中。
+    </view>
+  </view>
+
+  <view wx:if="{{relatedSchools.length > 0}}">
+    <view class="related-title">相关学校</view>
+
+    <view
+      wx:for="{{relatedSchools}}"
+      wx:key="id"
+      class="card related"
+      data-id="{{item.id}}"
+      data-type="school"
+      bindtap="openDetail"
+    >
+      <view>
+        <view class="section-title">{{item.name}}</view>
+        <view class="text-muted">{{item.english}}</view>
+      </view>
+      <text>›</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="empty-state">
+    正在读取数据…
+  </view>
+
+  <view wx:if="{{error}}" class="empty-state" bindtap="retry">
+    {{error}}
+  </view>
+
+  <view wx:if="{{relatedMajors.length > 0}}">
+    <view class="related-title">相关专业</view>
+
+    <view wx:for="{{relatedMajors}}" wx:key="id"
+      class="card related"
+      data-id="{{item.id}}"
+      data-type="major"
+      bindtap="openDetail">
+
+      <view>
+        <view class="section-title">{{item.name}}</view>
+        <view class="text-muted">
+          {{item.official_code}} · {{item.category}}
+        </view>
+      </view>
+
+      <text>›</text>
+    </view>
+  </view>
+
+  <view wx:if="{{hasMore && !loading && !error}}"
+    class="empty-state" bindtap="loadMore">
+    加载更多
+  </view>
+
+  <button class="btn-outline" bindtap="openBrowse">
+    浏览学校与专业
+  </button>
+
+</view>
+</block>

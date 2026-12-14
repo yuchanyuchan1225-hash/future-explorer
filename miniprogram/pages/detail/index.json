@@ -1,0 +1,8 @@
+{
+    "navigationBarTitleText":  "专业详情",
+    "usingComponents":  {
+                            "admission-chart":  "/components/admission-chart/index",
+                            "employment-chart":  "/components/employment-chart/index",
+                            "salary-chart":  "/components/salary-chart/index"
+                        }
+}

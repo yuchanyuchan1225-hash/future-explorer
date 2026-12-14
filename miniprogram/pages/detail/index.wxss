@@ -1,0 +1,446 @@
+.detail-hero {
+  background: linear-gradient(
+    135deg, #DCEFEF, #89CED2
+  );
+  padding: 32rpx 28rpx 36rpx;
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-label {
+  font-size: 21rpx;
+  letter-spacing: 4rpx;
+  color: #007895;
+}
+
+.save-button {
+  font-size: 24rpx;
+  color: #007895;
+  border: 1rpx solid #007895;
+  padding: 10rpx 20rpx;
+  border-radius: 8rpx;
+}
+
+.detail-name {
+  font-size: 44rpx;
+  font-weight: 700;
+  margin-top: 24rpx;
+}
+
+.detail-en {
+  font-size: 22rpx;
+  color: #285861;
+  margin-top: 6rpx;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: rgba(255,255,255,.65);
+  padding: 4rpx 14rpx;
+  font-size: 22rpx;
+  margin-top: 18rpx;
+  border-radius: 6rpx;
+}
+
+.data-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12rpx;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #EDF2F2;
+  font-size: 26rpx;
+}
+
+.link {
+  color: #007895;
+}
+
+.year-grid {
+  display: flex;
+  margin: 24rpx 0;
+}
+
+.year-cell {
+  flex: 1;
+  text-align: center;
+  border-right: 1rpx solid #D3E9E9;
+}
+
+.year-cell:last-child {
+  border-right: none;
+}
+
+.year {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #007895;
+  margin-bottom: 8rpx;
+}
+
+.footnote {
+  font-size: 22rpx;
+  color: #657E83;
+  margin-top: 18rpx;
+}
+
+.cities {
+  display: flex;
+  gap: 8rpx;
+  margin: 20rpx 0;
+}
+
+.city {
+  flex: 1;
+  text-align: center;
+  background: #F0F5F5;
+  border-radius: 8rpx;
+  padding: 12rpx 0;
+  font-size: 24rpx;
+}
+
+.selected {
+  background: #007895;
+  color: #F8FCFC;
+}
+
+.salary-label {
+  color: #007895;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.social {
+  margin-top: 28rpx;
+  padding-top: 20rpx;
+  border-top: 2rpx solid #D3E9E9;
+}
+/* V0.6 Admission */
+.admission-page {
+  padding: 24rpx;
+}
+
+.admission-heading {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #164F53;
+  margin-bottom: 8rpx;
+}
+
+.admission-caption {
+  font-size: 22rpx;
+  color: #607D80;
+  line-height: 1.6;
+  margin: 6rpx 0;
+}
+
+.admission-notice {
+  background: #E5F6F3;
+  color: #356A6D;
+  border-radius: 12rpx;
+  padding: 18rpx;
+  font-size: 23rpx;
+  line-height: 1.6;
+  margin: 16rpx 0;
+}
+
+.admission-card {
+  background: #F8FCFC;
+  border: 1rpx solid #D3E9E9;
+  border-radius: 16rpx;
+  padding: 22rpx;
+  margin: 12rpx 0;
+}
+
+.admission-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.admission-school {
+  font-size: 29rpx;
+  font-weight: 600;
+  color: #164F53;
+  flex: 1;
+}
+
+.admission-year {
+  font-size: 24rpx;
+  color: #356A6D;
+  font-weight: 600;
+}
+
+.admission-score {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #007895;
+  text-align: right;
+}
+
+.admission-rank {
+  border-top: 1rpx solid #DCEDED;
+  padding-top: 12rpx;
+  margin-top: 12rpx;
+  font-size: 23rpx;
+  color: #356A6D;
+}
+
+.admission-history {
+  margin: 12rpx 0;
+}
+
+.admission-year-block {
+  background: #EDF8F8;
+  border-radius: 12rpx;
+  padding: 18rpx;
+  margin: 12rpx 0;
+}
+
+.admission-group {
+  border-top: 1rpx solid #D3E9E9;
+  padding: 12rpx 0 4rpx;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #244F53;
+}
+
+/* V0.7 Beta */
+.fold-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+  padding-bottom: 20rpx;
+}
+.fold-action {
+  color: #007895;
+  font-size: 23rpx;
+  white-space: nowrap;
+}
+.year-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #007895;
+  font-size: 23rpx;
+  padding: 16rpx 0 2rpx;
+}
+.detail-name {
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+.data-row .data-value {
+  max-width: 65%;
+  text-align: right;
+  overflow-wrap: break-word;
+}
+.detail-hero {
+  padding-bottom: 28rpx;
+}
+.admission-year-block {
+  padding: 16rpx;
+}
+/* V0.7.2 Career Insights */
+
+.insight-subtitle {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #356A6D;
+  margin: 18rpx 0 10rpx;
+}
+
+.insight-record {
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #D3E9E9;
+}
+
+.insight-record:last-child {
+  border-bottom: none;
+}
+
+.insight-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12rpx;
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #164F53;
+  line-height: 1.5;
+}
+
+.insight-heading .insight-text {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.insight-meta {
+  color: #657E83;
+  font-size: 22rpx;
+  line-height: 1.6;
+  margin-top: 6rpx;
+  overflow-wrap: break-word;
+}
+
+.salary-value {
+  color: #007895;
+  font-size: 29rpx;
+  font-weight: 600;
+  text-align: right;
+}
+
+.source-title {
+  font-size: 25rpx;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.source-link {
+  color: #007895;
+  font-size: 23rpx;
+  margin-top: 12rpx;
+}
+
+/* V0.9.6 Visual */
+.detail-hero {
+  background: linear-gradient(
+    135deg, #DDF2F2, #89CED2
+  );
+  padding: 28rpx 24rpx;
+}
+
+.detail-name {
+  font-size: 36rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 18rpx;
+}
+
+.detail-en {
+  font-size: 22rpx;
+  overflow-wrap: break-word;
+}
+
+.hero-label {
+  font-size: 20rpx;
+  letter-spacing: 3rpx;
+}
+
+.save-button {
+  font-size: 22rpx;
+  border-radius: 32rpx;
+  padding: 10rpx 18rpx;
+}
+
+.data-row {
+  font-size: 26rpx;
+  padding: 14rpx 0;
+  gap: 16rpx;
+  align-items: flex-start;
+}
+
+.data-value {
+  max-width: 65%;
+  min-width: 0;
+  text-align: right;
+  overflow-wrap: break-word;
+}
+
+.fold-heading {
+  padding-bottom: 12rpx;
+}
+
+.fold-action,
+.year-toggle {
+  font-size: 22rpx;
+}
+
+.admission-year-block {
+  border-radius: 16rpx;
+  padding: 16rpx;
+}
+
+.admission-score {
+  font-size: 32rpx;
+}
+
+.admission-caption {
+  font-size: 22rpx;
+}
+
+.year-grid {
+  margin: 16rpx 0;
+}
+
+.year {
+  font-size: 30rpx;
+}
+
+.footnote {
+  font-size: 21rpx;
+  line-height: 1.6;
+  margin-top: 14rpx;
+}
+
+.cities {
+  background: #DDF2F2;
+  border-radius: 36rpx;
+  padding: 6rpx;
+  gap: 4rpx;
+  margin: 16rpx 0;
+}
+
+.city {
+  background: transparent;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+}
+
+.city.selected {
+  background: #007895;
+  color: #FFFFFF;
+}
+
+.insight-subtitle,
+.salary-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin: 16rpx 0 8rpx;
+}
+
+.insight-record {
+  padding: 12rpx 0;
+}
+
+.insight-heading {
+  font-size: 26rpx;
+}
+
+.insight-meta {
+  font-size: 22rpx;
+  margin-top: 4rpx;
+}
+
+.salary-value {
+  font-size: 30rpx;
+}
+
+.source-title {
+  font-size: 26rpx;
+}
+
+.source-link {
+  font-size: 22rpx;
+}
+
+.social {
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+}
